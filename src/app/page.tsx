@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getLocale } from "@/lib/i18n/server";
 import { tr } from "@/lib/i18n/server";
 import Link from "@/components/locale-link";
@@ -15,6 +16,13 @@ import { advantages, facility, heroVideoUrl, howItWorks, modules, stats, topics 
 import { getFaqs } from "@/lib/site-content";
 import { LocationMap } from "@/components/location-map";
 import { TrainerAvatar } from "@/components/trainer-avatar";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return locale === "en"
+    ? { title: { absolute: "Dental Masters Academy: oral implantology courses for dentists" }, description: "Advanced oral implantology courses for dentists in Bucharest: practising lecturers, small groups, online registration and payment." }
+    : { title: { absolute: "Dental Masters Academy: cursuri de implantologie pentru medici stomatologi" }, description: "Cursuri de înaltă specializare în implantologie orală pentru medici stomatologi, în București: lectori practicieni, grupe restrânse, înscriere și plată online." };
+}
 
 export default async function HomePage() {
   await getLocale();

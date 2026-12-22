@@ -11,6 +11,7 @@ export async function proxy(request: NextRequest) {
   if (isEn) target.pathname = rawPath === "/en" ? "/" : rawPath.slice(3);
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-locale", isEn ? "en" : "ro");
+  requestHeaders.set("x-pathname", target.pathname);
   const forward = () => (isEn ? NextResponse.rewrite(target, { request: { headers: requestHeaders } }) : NextResponse.next({ request: { headers: requestHeaders } }));
   let response = forward();
 

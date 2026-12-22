@@ -1,4 +1,4 @@
-import { getLocale, lp } from "@/lib/i18n/server";
+import { getLocale } from "@/lib/i18n/server";
 import { tr } from "@/lib/i18n/server";
 import { courseMethods, formatDeadline } from "@/lib/transfer";
 import type { Metadata } from "next";
@@ -34,7 +34,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: course.title,
     description: course.summary ?? undefined,
-    alternates: { canonical: lp(`/cursuri/${course.slug}`) },
     openGraph: { title: course.title, description: course.summary ?? undefined, type: "website" },
   };
 }
