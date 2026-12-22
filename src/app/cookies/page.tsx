@@ -13,6 +13,8 @@ const rows = [
   { name: "sb-*-auth-token", purpose: "Menține sesiunea ta autentificată în cont.", duration: "Sesiune, reînnoit la autentificare", kind: "Strict necesar" },
   { name: "dma_ref", purpose: "Reține codul de recomandare din linkul primit, pentru a aplica reducerea la prima achiziție.", duration: "30 de zile", kind: "Funcțional" },
   { name: "dma-checkout:* (localStorage)", purpose: "Păstrează datele completate în formularul de comandă (fără parolă), ca să nu le pierzi dacă ieși din pagină. Se șterge după comandă.", duration: "Maximum 7 zile", kind: "Funcțional" },
+  { name: "dma-cookies (localStorage)", purpose: "Reține alegerea ta din bannerul de cookies.", duration: "Până la ștergere", kind: "Funcțional" },
+  { name: "_ga, _ga_* (Google Analytics, prin Google Tag Manager)", purpose: "Statistici despre utilizarea site-ului: pagini vizitate, sursa vizitelor, dispozitiv. Se încarcă doar după ce apeși Accept.", duration: "Până la 2 ani", kind: "Statistici" },
   { name: "dma-theme (localStorage)", purpose: "Reține preferința pentru tema luminoasă sau întunecată.", duration: "Până la ștergere", kind: "Preferințe" },
 ];
 
@@ -27,9 +29,9 @@ export default async function Page() {
     );
   }
   return (
-    <LegalShell title={tr("Politica de cookies")} lead={tr("Folosim doar ce este necesar funcționării platformei.")}>
+    <LegalShell title={tr("Politica de cookies")} lead={tr("Cookie-uri necesare, iar cu acordul tău și de măsurare.")}>
       <p className="mt-6 leading-relaxed text-muted">
-        {tr("Folosim doar cookie-uri și stocare locală necesare funcționării platformei. Nu folosim cookie-uri de marketing sau de urmărire publicitară.")}</p>
+        {tr("Folosim cookie-uri și stocare locală necesare funcționării platformei. Doar dacă apeși Accept în banner, încărcăm și Google Tag Manager, prin care rulează Google Analytics (statistici de utilizare) și, dacă sunt activate, etichete de măsurare a campaniilor. Fără acordul tău nu încărcăm nimic de acest fel.")}</p>
 
       <h2 className="mt-10 text-xl font-semibold">{tr("Ce folosim")}</h2>
       <div className="mt-4 overflow-x-auto rounded-3xl border border-line">
@@ -57,6 +59,8 @@ export default async function Page() {
       <h2 className="mt-10 text-xl font-semibold">{tr("Cum le controlezi")}</h2>
       <p className="mt-3 leading-relaxed text-muted">
         {tr("Poți șterge sau bloca cookie-urile din setările browserului. Fără cookie-urile strict necesare nu te poți autentifica în cont.")}</p>
+      <p className="mt-3 leading-relaxed text-muted">
+        {tr("Dacă ștergi datele site-ului din browser, alegerea ta se resetează și bannerul apare din nou.")}</p>
 
       <p className="mt-10 text-sm text-muted">
         {tr("Întrebări:")}{" "}<a className="underline underline-offset-4 hover:text-foreground" href={`mailto:${contact.email}`}>{contact.email}</a>

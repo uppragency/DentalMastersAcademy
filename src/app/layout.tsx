@@ -3,6 +3,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CookieBanner } from "@/components/cookie-banner";
+import { GoogleTagManager } from "@/components/google-tag-manager";
 import { LocaleProvider } from "@/lib/i18n/client";
 import { headers } from "next/headers";
 import { getLocale } from "@/lib/i18n/server";
@@ -70,6 +71,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main>{children}</main>
           <SiteFooter />
           <CookieBanner />
+          <GoogleTagManager />
         </LocaleProvider>
       </body>
     </html>

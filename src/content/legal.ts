@@ -70,7 +70,7 @@ export const confidentialitate: LegalDoc = {
     { title: "7. Emailuri", paragraphs: ["Îți trimitem emailuri despre comenzi, plăți, programul cursului și materiale, necesare serviciului. Emailurile cu recomandări de cursuri conțin un link de dezabonare. Ne poți scrie oricând pentru a opri recomandările."] },
     { title: "8. Securitate", paragraphs: ["Aplicăm măsuri tehnice și organizatorice rezonabile: conexiuni criptate, acces restricționat pe roluri, jurnalizarea acțiunilor administrative și separarea datelor între utilizatori. Niciun sistem nu este însă complet lipsit de risc."] },
     { title: "9. Minori", paragraphs: ["Platforma se adresează profesioniștilor din domeniul medical. Nu colectăm intenționat date despre minori."] },
-    { title: "10. Cookies", paragraphs: ["Folosim doar cookie-uri și stocare locală necesare funcționării platformei. Detalii în Politica de cookies."] },
+    { title: "10. Cookies", paragraphs: ["Folosim cookie-uri și stocare locală necesare funcționării platformei, iar cu acordul tău și cookie-uri de măsurare (Google Tag Manager, Google Analytics). Detalii în Politica de cookies."] },
     { title: "11. Modificări", paragraphs: ["Putem actualiza această politică. Versiunea în vigoare este cea publicată pe site, cu data ultimei actualizări afișată sus."] },
   ],
 };
