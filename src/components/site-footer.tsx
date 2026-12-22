@@ -47,7 +47,13 @@ export function SiteFooter() {
       </Container>
       <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 px-5 py-6 text-xs text-white/40 sm:flex-row sm:px-8 lg:px-12">
         <span>© {new Date().getFullYear()} {" "}{tr("Dental Masters Academy. Toate drepturile rezervate.")}</span>
-        <LanguageSwitch variant="footer" />
+        <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
+          <span>
+            Powered &amp; Designed by{" "}
+            <a className="font-medium text-white/60 transition-colors hover:text-white" href="https://golunar.ro/" rel="noopener noreferrer" target="_blank">LUNAR</a>.
+          </span>
+          <LanguageSwitch variant="footer" />
+        </div>
       </div>
     </footer>
   );
