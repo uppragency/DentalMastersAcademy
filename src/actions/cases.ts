@@ -116,6 +116,7 @@ export async function submitCase(_: CaseState, formData: FormData): Promise<Case
       cta: { label: tr("Deschide solicitarea"), href: "/admin/solicitari" },
       kind: "alert",
       replyTo: d.email,
+      cc: true,
     });
     await sendMail({
       to: d.email,

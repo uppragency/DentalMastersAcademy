@@ -69,6 +69,7 @@ export async function sendTransferInstructions(orderId: string): Promise<{ ok: b
       `După plată, trimite dovada la ${contact.email}. Înscrierea se activează imediat ce confirmăm plata.`,
     ],
     kind: "transfer",
+    bcc: true,
     userId: o.user_id,
   });
   return ok ? { ok: true, message: "Instrucțiunile au fost trimise." } : { ok: false, message: "Emailul nu a putut fi trimis." };
@@ -95,6 +96,7 @@ export async function sendTransferReminder(orderId: string): Promise<boolean> {
     ],
     cta: { label: "Deschide comanda", href: `/cont/comenzi/${o.id}` },
     kind: "transfer",
+    bcc: true,
     userId: o.user_id,
   });
   if (ok) await admin.from("orders").update({ reminder_sent_at: new Date().toISOString() }).eq("id", orderId);

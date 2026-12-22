@@ -1,7 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { mailFrom } from "@/content/mailboxes";
+import { mailFrom, copyFor } from "@/content/mailboxes";
 
 const siteUrl = () => process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dentalmasters.ro";
 
@@ -37,6 +37,7 @@ export async function sendPurchaseEmail(opts: {
     from: sender.from,
     replyTo: sender.replyTo,
     to: opts.to,
+    bcc: copyFor(opts.to),
     subject: "Achiziția ta la Dental Masters Academy",
     html,
   });
@@ -77,6 +78,10 @@ export async function sendMail(opts: {
   replyTo?: string;
   /** Marketing emails: adds an unsubscribe link and List-Unsubscribe header. */
   unsubscribe?: string;
+  /** Copie vizibilă (mesaje interne către echipă). */
+  cc?: boolean;
+  /** Copie ascunsă către adresa de rezervă (emailuri către clienți, ca să nu li se vadă adresa). */
+  bcc?: boolean;
 }) {
   const key = process.env.RESEND_API_KEY;
   const sender = mailFrom(opts.kind);
@@ -97,6 +102,8 @@ export async function sendMail(opts: {
     from: sender.from,
     replyTo: opts.replyTo ?? sender.replyTo,
     to: opts.to,
+    ...(opts.cc ? { cc: copyFor(opts.to) } : {}),
+    ...(opts.bcc ? { bcc: copyFor(opts.to) } : {}),
     subject: opts.subject,
     html,
     ...(opts.unsubscribe ? { headers: { "List-Unsubscribe": `<${opts.unsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : {}),

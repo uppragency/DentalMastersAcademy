@@ -40,6 +40,7 @@ export async function sendContact(_: FormState, formData: FormData): Promise<For
     paragraphs: [`Nume: ${row.name}`, `Email: ${row.email}`, ...(row.phone ? [`Telefon: ${row.phone}`] : []), `Mesaj: ${row.message}`],
     kind: "alert",
     replyTo: row.email,
+    cc: true,
   });
   return { message: tr("Mulțumim! Am primit mesajul și revenim în cel mai scurt timp.") };
 }

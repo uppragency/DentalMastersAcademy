@@ -21,6 +21,15 @@ const BRAND = "Dental Masters Academy";
 
 export const FALLBACK_INBOX = "dentalmastersa@gmail.com";
 
+/** Copie a tuturor mesajelor din formulare (contact, lead) și a emailurilor de comandă. */
+export const COPY_INBOX = FALLBACK_INBOX;
+
+/** Lista de copie fără adresele care sunt deja destinatari (ca să nu primească mesajul de două ori). */
+export function copyFor(to: string | string[]): string[] | undefined {
+  const sent = (Array.isArray(to) ? to : [to]).map((a) => a.toLowerCase());
+  return sent.includes(COPY_INBOX.toLowerCase()) ? undefined : [COPY_INBOX];
+}
+
 export type InboxName = "contact" | "comenzi" | "medici" | "pacienti";
 
 /** Adresa la care se primesc mesaje. Folosește aliasul doar după ce a fost creat. */

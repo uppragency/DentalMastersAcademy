@@ -116,6 +116,7 @@ async function runOps(admin: ReturnType<typeof createAdminClient>) {
       cta: { label: "Reia înscrierea", href: `/cursuri/${c.slug}/achizitie` },
       kind: "transfer",
       userId: l.user_id,
+      bcc: true,
     });
   }
 
